@@ -1,0 +1,51 @@
+﻿@page "/student-registration"
+@using StudentRegistrationApp.Models
+
+<h3>Student Registration Form</h3>
+
+<div class="card p-3 mt-3" style="width:400px;">
+    <EditForm Model="@student" OnValidSubmit="HandleSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-2">
+            <label>Name:</label>
+            <InputText class="form-control" @bind-Value="student.Name" />
+        </div>
+
+        <div class="mb-2">
+            <label>Email:</label>
+            <InputText class="form-control" @bind-Value="student.Email" />
+        </div>
+
+        <div class="mb-2">
+            <label>Course:</label>
+            <InputText class="form-control" @bind-Value="student.Course" />
+        </div>
+
+        <div class="mb-2">
+            <label>Date of Birth:</label>
+            <InputDate class="form-control" @bind-Value="student.DateOfBirth" />
+        </div>
+
+        <button class="btn btn-primary mt-2">Submit</button>
+    </EditForm>
+</div>
+
+@if (submitted)
+{
+    <div class="alert alert-success mt-3">
+        Student Registered Successfully!<br />
+        <strong>@student.Name</strong>
+    </div>
+}
+
+@code {
+    Student student = new Student();
+    bool submitted = false;
+
+    void HandleSubmit()
+    {
+        submitted = true;
+    }
+}
